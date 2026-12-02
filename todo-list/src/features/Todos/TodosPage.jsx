@@ -4,13 +4,15 @@ import { useReducer, useEffect } from "react";
 import SortBy from "../../shared/SortBy";
 import useDebounce from "../../utils/useDebounce";
 import FilterInput from "../../shared/FilterInput";
+import { useAuth } from "../../contexts/AuthContext";
 import {
   todoReducer,
   initialTodoState,
   TODO_ACTIONS,
 } from "../../reducers/todoReducer";
 
-function TodosPage({ token }) {
+function TodosPage() {
+  const { token } = useAuth();
   const [state, dispatch] = useReducer(todoReducer, initialTodoState);
   const {
     todoList,
