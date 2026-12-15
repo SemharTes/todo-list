@@ -202,6 +202,41 @@ function TodosPage() {
     }
   }
 
+  async function deleteTodo(id) {
+    const index = todoList.findIndex((todo) => todo.id === id);
+    const originalTodo = todoList[index];
+
+    dispatch({
+      type: TODO_ACTIONS.DELETE_TODO_START,
+      payload: id,
+    });
+
+    try {
+      const response = await fetch(`/api/tasks/${id}`, {
+        method: "DELETE",
+        headers: {
+          "X-CSRF-TOKEN": token,
+        },
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete todo.");
+      }
+      dispatch({ type: TODO_ACTIONS.DELETE_TODO_SUCCESS });
+    } catch (error) {
+      console.log("Delete todo error:", error);
+      dispatch({
+        type: TODO_ACTIONS.DELETE_TODO_ERROR,
+        payload: {
+          originalTodo,
+          index,
+          error: "Couldn't delete your todo. Please try again.",
+        },
+      });
+    }
+  }
+
   return (
     <div className="space-y-6">
       {error && (
@@ -286,6 +321,7 @@ function TodosPage() {
           todoList={todoList}
           onCompleteTodo={completeTodo}
           onUpdateTodo={updateTodo}
+          onDeleteTodo={deleteTodo}
           dataVersion={dataVersion}
           statusFilter={statusFilter}
         />

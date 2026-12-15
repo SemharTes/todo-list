@@ -6,7 +6,7 @@ import {
 } from "../../../utils/todoValidation";
 import { useEditableTitle } from "../../../hooks/useEditableTitle";
 
-function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
+function TodoListItem({ todo, onCompleteTodo, onUpdateTodo, onDeleteTodo }) {
   const {
     isEditing,
     workingTitle,
@@ -31,6 +31,12 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
 
     const finalTitle = finishEdit();
     onUpdateTodo({ ...todo, title: sanitizeTodoTitle(finalTitle) });
+  };
+
+  const handleDelete = () => {
+    if (!window.confirm(`Delete "${todo.title}"? This can't be undone.`))
+      return;
+    onDeleteTodo(todo.id);
   };
 
   return (
@@ -62,6 +68,13 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
               disabled={!isValidTodoTitle(workingTitle)}
             >
               Update
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={handleDelete}
+            >
+              Delete
             </button>
           </>
         ) : (
