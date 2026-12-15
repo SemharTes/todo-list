@@ -29,16 +29,26 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
   };
 
   return (
-    <li>
-      <form onSubmit={handleUpdate}>
+    <li className="py-3">
+      <form
+        onSubmit={handleUpdate}
+        className={`flex gap-3 ${isEditing ? "flex-wrap items-end" : "items-center"}`}
+      >
         {isEditing ? (
           <>
-            <TextInputWithLabel value={workingTitle} onChange={handleEdit} />
-            <button type="button" onClick={handleCancel}>
+            <div className="min-w-0 flex-1">
+              <TextInputWithLabel value={workingTitle} onChange={handleEdit} />
+            </div>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={handleCancel}
+            >
               Cancel
             </button>
             <button
               type="button"
+              className="btn btn-secondary"
               onClick={handleUpdate}
               disabled={!isValidTodoTitle(workingTitle)}
             >
@@ -47,15 +57,25 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
           </>
         ) : (
           <>
-            <label>
+            <label className="flex items-center">
               <input
                 type="checkbox"
+                className="checkbox"
                 id={`checkbox${todo.id}`}
                 checked={todo.isCompleted}
                 onChange={() => onCompleteTodo(todo.id)}
               />
             </label>
-            <span onClick={startEditing}>{todo.title}</span>
+            <span
+              onClick={startEditing}
+              className={`flex-1 cursor-pointer rounded px-2 py-1 transition-colors hover:bg-slate-100 ${
+                todo.isCompleted
+                  ? "text-slate-500 line-through"
+                  : "text-slate-800"
+              }`}
+            >
+              {todo.title}
+            </span>
           </>
         )}
       </form>

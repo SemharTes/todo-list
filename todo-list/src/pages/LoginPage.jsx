@@ -34,31 +34,59 @@ function LoginPage() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      {authError && <p>{authError}</p>}
+    <div className="mx-auto max-w-md">
+      <div className="card space-y-6">
+        <div className="text-center">
+          <h2>Welcome back</h2>
+          <p className="mt-1 text-sm text-secondary">
+            Log on to manage your todos.
+          </p>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {authError && (
+            <p role="alert" className="alert-error">
+              {authError}
+            </p>
+          )}
 
-      <label htmlFor="email">Email</label>
-      <input
-        type="email"
-        id="email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        required
-      />
+          <div>
+            <label htmlFor="email" className="label">
+              Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              className="input"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </div>
 
-      <label htmlFor="password">Password</label>
-      <input
-        type="password"
-        id="password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-        required
-      />
+          <div>
+            <label htmlFor="password" className="label">
+              Password
+            </label>
+            <input
+              type="password"
+              id="password"
+              className="input"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          </div>
 
-      <button type="submit" disabled={isLoggingOn}>
-        {isLoggingOn ? "Logging in..." : "Log On"}
-      </button>
-    </form>
+          <button
+            type="submit"
+            className="btn btn-primary w-full"
+            disabled={isLoggingOn}
+          >
+            {isLoggingOn ? "Logging in..." : "Log On"}
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
 

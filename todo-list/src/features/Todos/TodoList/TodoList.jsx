@@ -42,9 +42,14 @@ function TodoList({
   };
 
   return filteredTodoList.todos.length === 0 ? (
-    <p>{getEmptyMessage()}</p>
+    <div className="py-10 text-center">
+      <p className="text-4xl" aria-hidden="true">
+        📝
+      </p>
+      <p className="mt-2 text-sm text-secondary">{getEmptyMessage()}</p>
+    </div>
   ) : (
-    <ul>
+    <ul className="divide-y divide-slate-200">
       {filteredTodoList.todos.map((todo) => (
         <TodoListItem
           key={todo.id}

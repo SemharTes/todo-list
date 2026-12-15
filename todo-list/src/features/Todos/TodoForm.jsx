@@ -16,15 +16,24 @@ function TodoForm({ onAddTodo }) {
   };
 
   return (
-    <form onSubmit={handleAddTodo}>
-      <TextInputWithLabel
-        elementId="todoTitle"
-        labelText="Todo"
-        ref={inputRef}
-        value={workingTodoTitle}
-        onChange={(event) => setWorkingTodoTitle(event.target.value)}
-      />
-      <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)}>
+    <form
+      onSubmit={handleAddTodo}
+      className="flex flex-col gap-3 sm:flex-row sm:items-end"
+    >
+      <div className="flex-1">
+        <TextInputWithLabel
+          elementId="todoTitle"
+          labelText="Todo"
+          ref={inputRef}
+          value={workingTodoTitle}
+          onChange={(event) => setWorkingTodoTitle(event.target.value)}
+        />
+      </div>
+      <button
+        type="submit"
+        className="btn btn-primary"
+        disabled={!isValidTodoTitle(workingTodoTitle)}
+      >
         Add Todo
       </button>
     </form>

@@ -5,10 +5,14 @@ import Navigation from "./Navigation";
 function Header() {
   const { isAuthenticated } = useAuth();
   return (
-    <header>
-      <h1> GeT It Done 🚀 </h1>
-      <Navigation />
-      {isAuthenticated && <Logoff />}
+    <header className="border-b border-slate-200 bg-white">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <h1 className="text-primary">Get It Done 🚀</h1>
+        <div className="flex items-center gap-4">
+          <Navigation />
+          {isAuthenticated && <Logoff />}
+        </div>
+      </div>
     </header>
   );
 }

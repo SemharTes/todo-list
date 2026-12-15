@@ -19,7 +19,16 @@ function Logoff() {
   }
 
   return (
-    <button type="button" onClick={handleLogoff} disabled={isLoggingOff}>
+    <button
+      className="btn btn-secondary"
+      flex
+      list-none
+      gap-1
+      p-0
+      type="button"
+      onClick={handleLogoff}
+      disabled={isLoggingOff}
+    >
       {isLoggingOff ? "Logging off..." : "Log Off"}
     </button>
   );

@@ -14,7 +14,15 @@ function RequireAuth({ children }) {
   }, [isAuthenticated, navigate, location]);
 
   if (!isAuthenticated) {
-    return <p>Redirecting to login...</p>;
+    return (
+      <p
+        role="status"
+        className="flex items-center justify-center gap-2 py-16 text-sm text-secondary"
+      >
+        <span className="spinner" />
+        Redirecting to login...
+      </p>
+    );
   }
 
   return children;

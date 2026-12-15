@@ -190,72 +190,112 @@ function TodosPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       {error && (
-        <div>
+        <div
+          role="alert"
+          className="alert-error flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        >
           <p>{error}</p>
-          <button onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}>
+          <button
+            type="button"
+            className="btn btn-danger"
+            onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}
+          >
             Clear Error
           </button>
         </div>
       )}
       {filterError && (
-        <div>
+        <div
+          role="alert"
+          className="alert-error flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        >
           <p>{filterError}</p>
-          <button onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}>
-            Clear Filter Error
-          </button>
-          <button
-            onClick={() => dispatch({ type: TODO_ACTIONS.RESET_FILTERS })}
-          >
-            Reset Filters
-          </button>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => dispatch({ type: TODO_ACTIONS.CLEAR_ERROR })}
+            >
+              Clear Filter Error
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => dispatch({ type: TODO_ACTIONS.RESET_FILTERS })}
+            >
+              Reset Filters
+            </button>
+          </div>
         </div>
       )}
-      {isTodoListLoading && <p>Loading todos...</p>}
-      <SortBy
-        sortBy={sortBy}
-        sortDirection={sortDirection}
-        onSortByChange={(value) =>
-          dispatch({ type: TODO_ACTIONS.SET_SORT, payload: { sortBy: value } })
-        }
-        onSortDirectionChange={(value) =>
-          dispatch({
-            type: TODO_ACTIONS.SET_SORT,
-            payload: { sortDirection: value },
-          })
-        }
-      />
-      <StatusFilter />
-      <FilterInput
-        filterTerm={filterTerm}
-        onFilterChange={handleFilterChange}
-      />
-      <TodoForm onAddTodo={addTodo} />
-      <TodoList
-        todoList={todoList}
-        onCompleteTodo={completeTodo}
-        onUpdateTodo={updateTodo}
-        dataVersion={dataVersion}
-        statusFilter={statusFilter}
-      />
-      <div>
-        <button
-          type="button"
-          onClick={() => handlePageChange(page - 1)}
-          disabled={page === 0}
-        >
-          Previous
-        </button>
-        <span> Page {page + 1} </span>
-        <button
-          type="button"
-          onClick={() => handlePageChange(page + 1)}
-          disabled={todoList.length < limit}
-        >
-          Next
-        </button>
-      </div>
+      <section className="card space-y-4">
+        <FilterInput
+          filterTerm={filterTerm}
+          onFilterChange={handleFilterChange}
+        />
+        <div className="grid gap-4 sm:grid-cols-3">
+          <SortBy
+            sortBy={sortBy}
+            sortDirection={sortDirection}
+            onSortByChange={(value) =>
+              dispatch({
+                type: TODO_ACTIONS.SET_SORT,
+                payload: { sortBy: value },
+              })
+            }
+            onSortDirectionChange={(value) =>
+              dispatch({
+                type: TODO_ACTIONS.SET_SORT,
+                payload: { sortDirection: value },
+              })
+            }
+          />
+          <StatusFilter />
+        </div>
+      </section>
+      <section className="card">
+        <TodoForm onAddTodo={addTodo} />
+      </section>
+
+      <section className="card">
+        {isTodoListLoading && (
+          <p
+            role="status"
+            className="mb-4 flex items-center gap-2 text-sm text-secondary"
+          >
+            <span className="spinner" />
+            Loading todos...
+          </p>
+        )}
+        <TodoList
+          todoList={todoList}
+          onCompleteTodo={completeTodo}
+          onUpdateTodo={updateTodo}
+          dataVersion={dataVersion}
+          statusFilter={statusFilter}
+        />
+        <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-4">
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => handlePageChange(page - 1)}
+            disabled={page === 0}
+          >
+            Previous
+          </button>
+          <span className="text-sm text-secondary"> Page {page + 1} </span>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => handlePageChange(page + 1)}
+            disabled={todoList.length < limit}
+          >
+            Next
+          </button>
+        </div>
+      </section>
     </div>
   );
 }

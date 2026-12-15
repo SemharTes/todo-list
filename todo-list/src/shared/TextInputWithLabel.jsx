@@ -1,8 +1,11 @@
 function TextInputWithLabel({ elementId, labelText, onChange, ref, value }) {
   return (
     <>
-      <label htmlFor={elementId}>{labelText}</label>
+      <label htmlFor={elementId} className="label">
+        {labelText}
+      </label>
       <input
+        className="input"
         type="text"
         id={elementId}
         ref={ref}
