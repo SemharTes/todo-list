@@ -1,13 +1,24 @@
-function TextInputWithLabel({ elementId, labelText, onChange, ref, value }) {
+function TextInputWithLabel({
+  elementId,
+  labelText,
+  onChange,
+  ref,
+  value,
+  maxLength,
+}) {
   return (
     <>
-      <label htmlFor={elementId}>{labelText}</label>
+      <label htmlFor={elementId} className="label">
+        {labelText}
+      </label>
       <input
+        className="input"
         type="text"
         id={elementId}
         ref={ref}
         value={value}
         onChange={onChange}
+        maxLength={maxLength}
       />
     </>
   );

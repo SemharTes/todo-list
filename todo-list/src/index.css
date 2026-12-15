@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Color scheme: each color has one job */
+@theme {
+  --color-primary: #4f46e5;       /* main actions: Add, Log On, Update, active nav */
+  --color-primary-hover: #4338ca;
+  --color-secondary: #475569;     /* secondary text and buttons */
+  --color-accent: #047857;        /* highlights: completed todos, stats */
+  --color-danger: #be123c;        /* errors */
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+  h1 { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+  h2 { @apply text-xl font-semibold sm:text-2xl; }
+  h3 { @apply text-lg font-semibold; }
+
+  /* Keyboard focus indicator for everything */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium
+           transition-colors duration-200 cursor-pointer
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-white enabled:hover:bg-primary-hover;
+  }
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-secondary enabled:hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply border border-rose-200 bg-white text-danger enabled:hover:bg-rose-50;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
+           placeholder:text-slate-400 transition
+           focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-slate-700;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6;
+  }
+  .alert-error {
+    @apply rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-danger;
+  }
+
+    .checkbox {
+    @apply size-5 shrink-0 cursor-pointer appearance-none rounded-md border-2 border-slate-300 bg-white
+           transition-colors hover:border-accent checked:border-accent checked:bg-accent;
+  }
+  .checkbox:checked {
+    background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+    .spinner {
+    @apply inline-block size-4 animate-spin rounded-full border-2 border-slate-300 border-t-primary;
+  }
+}

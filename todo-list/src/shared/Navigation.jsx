@@ -5,15 +5,23 @@ function Navigation() {
   const { isAuthenticated } = useAuth();
 
   const navLinkStyle = ({ isActive }) =>
-    isActive ? { fontWeight: "bold", textDecoration: "underline" } : {};
+    isActive
+      ? {
+          fontWeight: "bold",
+          textDecoration: "underline",
+          color: "var(--color-primary)",
+        }
+      : {};
 
   return (
     <nav>
-      <ul
-        style={{ listStyle: "none", display: "flex", gap: "1rem", padding: 0 }}
-      >
+      <ul className="flex list-none gap-1 p-0">
         <li>
-          <NavLink to="/about" style={navLinkStyle}>
+          <NavLink
+            className="rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:bg-slate-100 hover:text-primary"
+            to="/about"
+            style={navLinkStyle}
+          >
             About
           </NavLink>
         </li>
@@ -21,19 +29,31 @@ function Navigation() {
         {isAuthenticated ? (
           <>
             <li>
-              <NavLink to="/todos" style={navLinkStyle}>
+              <NavLink
+                className="rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:bg-slate-100 hover:text-primary"
+                to="/todos"
+                style={navLinkStyle}
+              >
                 Todos
               </NavLink>
             </li>
             <li>
-              <NavLink to="/profile" style={navLinkStyle}>
+              <NavLink
+                className="rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:bg-slate-100 hover:text-primary"
+                to="/profile"
+                style={navLinkStyle}
+              >
                 Profile
               </NavLink>
             </li>
           </>
         ) : (
           <li>
-            <NavLink to="/login" style={navLinkStyle}>
+            <NavLink
+              className="rounded-md px-3 py-1.5 text-sm text-secondary transition-colors hover:bg-slate-100 hover:text-primary"
+              to="/login"
+              style={navLinkStyle}
+            >
               Login
             </NavLink>
           </li>

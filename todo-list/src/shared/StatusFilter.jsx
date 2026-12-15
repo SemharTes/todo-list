@@ -23,9 +23,12 @@ function StatusFilter() {
 
   return (
     <div>
-      <label htmlFor="statusFilter">Show:</label>
+      <label htmlFor="statusFilter" className="label">
+        Show:
+      </label>
       <select
         id="statusFilter"
+        className="input cursor-pointer"
         value={currentStatus}
         onChange={(e) => handleStatusChange(e.target.value)}
       >

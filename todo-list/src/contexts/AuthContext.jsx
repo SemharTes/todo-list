@@ -2,6 +2,7 @@ import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {
@@ -33,12 +34,13 @@ export function AuthProvider({ children }) {
       }
       return {
         success: false,
-        error: `Authentication failed: ${data?.message}`,
+        error: "Invalid email or password.",
       };
     } catch (error) {
+      console.error("Login error:", error);
       return {
         success: false,
-        error: `Error: ${error.name} | ${error.message}`,
+        error: "Unable to log in right now. Please try again.",
       };
     }
   };
@@ -60,13 +62,14 @@ export function AuthProvider({ children }) {
       });
 
       if (!response.ok) {
-        return { success: false, error: `Logout failed: ${response.status}` };
+        return { success: false, error: "Logout failed. Please try again." };
       }
       return { success: true };
     } catch (error) {
+      console.error("Logout error:", error);
       return {
         success: false,
-        error: `Error: ${error.name} | ${error.message}`,
+        error: "Logout failed. Please try again.",
       };
     } finally {
       setEmail("");
