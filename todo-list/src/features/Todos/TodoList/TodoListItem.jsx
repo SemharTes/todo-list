@@ -1,5 +1,9 @@
 import TextInputWithLabel from "../../../shared/TextInputWithLabel";
-import { isValidTodoTitle } from "../../../utils/todoValidation";
+import {
+  isValidTodoTitle,
+  sanitizeTodoTitle,
+  MAX_TITLE_LENGTH,
+} from "../../../utils/todoValidation";
 import { useEditableTitle } from "../../../hooks/useEditableTitle";
 
 function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
@@ -23,9 +27,10 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
   const handleUpdate = (event) => {
     if (!isEditing) return;
     event.preventDefault();
+    if (!isValidTodoTitle(workingTitle)) return;
+
     const finalTitle = finishEdit();
-    onUpdateTodo({ ...todo, title: finalTitle });
-    //startEditing();
+    onUpdateTodo({ ...todo, title: sanitizeTodoTitle(finalTitle) });
   };
 
   return (
@@ -37,7 +42,11 @@ function TodoListItem({ todo, onCompleteTodo, onUpdateTodo }) {
         {isEditing ? (
           <>
             <div className="min-w-0 flex-1">
-              <TextInputWithLabel value={workingTitle} onChange={handleEdit} />
+              <TextInputWithLabel
+                value={workingTitle}
+                onChange={handleEdit}
+                maxLength={MAX_TITLE_LENGTH}
+              />
             </div>
             <button
               type="button"

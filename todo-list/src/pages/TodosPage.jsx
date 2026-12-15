@@ -84,7 +84,11 @@ function TodosPage() {
         const { tasks } = await resp.json();
         dispatch({ type: TODO_ACTIONS.FETCH_SUCCESS, payload: tasks });
       } catch (error) {
-        dispatch({ type: TODO_ACTIONS.FETCH_ERROR, payload: error.message });
+        console.error("Fetch todos error:", error);
+        dispatch({
+          type: TODO_ACTIONS.FETCH_ERROR,
+          payload: "Please check your connection and try again.",
+        });
       }
     };
 
@@ -122,9 +126,10 @@ function TodosPage() {
         payload: { tempId, savedTodo },
       });
     } catch (error) {
+      console.error("Add todo error:", error);
       dispatch({
         type: TODO_ACTIONS.ADD_TODO_ERROR,
-        payload: { tempId, error: error.message },
+        payload: { tempId, error: "Couldn't add your todo. Please try again." },
       });
     }
   }
@@ -148,9 +153,13 @@ function TodosPage() {
       }
       dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS });
     } catch (error) {
+      console.log("Complete to do error:", error);
       dispatch({
         type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
-        payload: { originalTodo, error: error.message },
+        payload: {
+          originalTodo,
+          error: "Couldn't complete your todo. Please try again.",
+        },
       });
     }
   }
@@ -182,9 +191,13 @@ function TodosPage() {
       }
       dispatch({ type: TODO_ACTIONS.UPDATE_TODO_SUCCESS });
     } catch (error) {
+      console.log("Update todo error:", error);
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR,
-        payload: { originalTodo, error: error.message },
+        payload: {
+          originalTodo,
+          error: "Couldn't update your todo. Please try again.",
+        },
       });
     }
   }

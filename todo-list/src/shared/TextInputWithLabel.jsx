@@ -1,4 +1,11 @@
-function TextInputWithLabel({ elementId, labelText, onChange, ref, value }) {
+function TextInputWithLabel({
+  elementId,
+  labelText,
+  onChange,
+  ref,
+  value,
+  maxLength,
+}) {
   return (
     <>
       <label htmlFor={elementId} className="label">
@@ -11,6 +18,7 @@ function TextInputWithLabel({ elementId, labelText, onChange, ref, value }) {
         ref={ref}
         value={value}
         onChange={onChange}
+        maxLength={maxLength}
       />
     </>
   );

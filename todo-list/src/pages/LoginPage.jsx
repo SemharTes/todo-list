@@ -22,6 +22,10 @@ function LoginPage() {
 
   async function handleSubmit(event) {
     event.preventDefault();
+    if (!email.trim() || !password) {
+      setAuthError("Email and password are required.");
+      return;
+    }
     setIsLoggingOn(true);
     setAuthError("");
 
@@ -60,6 +64,7 @@ function LoginPage() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
+              maxLength={254}
             />
           </div>
 
@@ -74,6 +79,7 @@ function LoginPage() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               required
+              maxLength={128}
             />
           </div>
 

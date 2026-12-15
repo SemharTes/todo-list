@@ -56,7 +56,8 @@ function ProfilePage() {
 
         setTodoStats({ total, completed, active });
       } catch (err) {
-        setError(`Error loading statistics: ${err.message}`);
+        console.error("Proile stats error:", err);
+        setError("Couldn't load your statistics. Please try again.");
       } finally {
         setLoading(false);
       }
