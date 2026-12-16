@@ -4,7 +4,8 @@ A clean, responsive todo app built with React. Login to add, edit, complete and 
 
 ## Live Demo
 
-[Live demo]
+[[demo] ](https://youtu.be/hN0xBVbevV4)
+- Will share the live deployed link here once that is done.
 
 ## Features
 
