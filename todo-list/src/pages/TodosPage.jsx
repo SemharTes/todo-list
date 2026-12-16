@@ -153,7 +153,7 @@ function TodosPage() {
       }
       dispatch({ type: TODO_ACTIONS.COMPLETE_TODO_SUCCESS });
     } catch (error) {
-      console.log("Complete to do error:", error);
+      console.error("Complete to do error:", error);
       dispatch({
         type: TODO_ACTIONS.COMPLETE_TODO_ERROR,
         payload: {
@@ -191,7 +191,7 @@ function TodosPage() {
       }
       dispatch({ type: TODO_ACTIONS.UPDATE_TODO_SUCCESS });
     } catch (error) {
-      console.log("Update todo error:", error);
+      console.error("Update todo error:", error);
       dispatch({
         type: TODO_ACTIONS.UPDATE_TODO_ERROR,
         payload: {
@@ -225,7 +225,7 @@ function TodosPage() {
       }
       dispatch({ type: TODO_ACTIONS.DELETE_TODO_SUCCESS });
     } catch (error) {
-      console.log("Delete todo error:", error);
+      console.error("Delete todo error:", error);
       dispatch({
         type: TODO_ACTIONS.DELETE_TODO_ERROR,
         payload: {
