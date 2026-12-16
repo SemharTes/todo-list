@@ -34,10 +34,10 @@ A clean, responsive todo app built with React. Login to add, edit, complete and 
 ## Screenshots
 
 ### Desktop
-![Desktop view](./screenshots/desktop.png)
+![Desktop view](./todo-list/screenshots/desktop.png)
 
 ### Mobile
-![Mobile view](./screenshots/mobile.png)
+![Mobile view](./todo-list/screenshots/mobile.png)
 
 
 ## Getting Started
