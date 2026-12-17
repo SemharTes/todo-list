@@ -1,4 +1,4 @@
-export const MAX_TITLE_LENGTH = 20;
+export const MAX_TITLE_LENGTH = 100;
 
 // Clean up text before it's saved
 export function sanitizeTodoTitle(title) {
