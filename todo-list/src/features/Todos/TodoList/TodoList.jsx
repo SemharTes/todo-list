@@ -1,5 +1,5 @@
 import TodoListItem from "./TodoListItem";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 function TodoList({
   todoList,
@@ -9,6 +9,7 @@ function TodoList({
   dataVersion,
   statusFilter,
 }) {
+  const [isListEditing, setIsListEditing] = useState(false);
   const filteredTodoList = useMemo(() => {
     let filteredTodos;
     switch (statusFilter) {
@@ -50,17 +51,30 @@ function TodoList({
       <p className="mt-2 text-sm text-secondary">{getEmptyMessage()}</p>
     </div>
   ) : (
-    <ul className="divide-y divide-slate-200">
-      {filteredTodoList.todos.map((todo) => (
-        <TodoListItem
-          key={todo.id}
-          todo={todo}
-          onCompleteTodo={onCompleteTodo}
-          onUpdateTodo={onUpdateTodo}
-          onDeleteTodo={onDeleteTodo}
-        />
-      ))}
-    </ul>
+    <>
+      <div className="mb-2 flex items-center justify-between">
+        <h2>My Todos</h2>
+        <button
+          type="button"
+          className={`btn ${isListEditing ? "btn-accent" : "btn-outline"}`}
+          onClick={() => setIsListEditing((prev) => !prev)}
+        >
+          {isListEditing ? "Done" : "Edit"}
+        </button>
+      </div>
+      <ul className="divide-y divide-slate-200">
+        {filteredTodoList.todos.map((todo) => (
+          <TodoListItem
+            key={todo.id}
+            todo={todo}
+            onCompleteTodo={onCompleteTodo}
+            onUpdateTodo={onUpdateTodo}
+            onDeleteTodo={onDeleteTodo}
+            isListEditing={isListEditing}
+          />
+        ))}
+      </ul>
+    </>
   );
 }
 
