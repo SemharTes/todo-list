@@ -2,11 +2,6 @@
 
 A clean, responsive todo app built with React. Login to add, edit, complete and delete your todos, then sort, search and filter them. Every change shows up instantly, while it saves to the server in the background.
 
-## Video Demo
-
-  https://youtu.be/hN0xBVbevV4
-- Will share the live deployed link here once that is done.
-
 ## Features
 
 - **Authentication**: log in and log off, with protected pages that send you back to where you were after logging in
